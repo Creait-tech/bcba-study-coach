@@ -442,7 +442,7 @@ function renderLearn() {
     return;
   }
   app.innerHTML = `<h2>All nine exam areas</h2><p class="muted">Browse anytime. The Today button already picks what to study for you.</p>` +
-    D.map(d => { const m = domainMastery(d.id); return `<button class="dom" data-d="${d.id}"><span class="letter">${d.id}</span><span>${esc(d.name)}<div class="bar"><i style="width:${m * 100}%"></i></div></span><span class="muted small">${d.pct}%</span></button>`; }).join('');
+    D.map(d => { const m = domainMastery(d.id); return `<button class="dom" data-d="${d.id}"><span class="letter">${d.id}</span><span>${esc(d.name)}<div class="bar"><i style="width:${m * 100}%"></i></div></span><span class="muted small">${d.pct}%</span></button>`; }).join('') + SOURCES_HTML;
   app.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { learnDomain = b.dataset.d; renderLearn(); });
 }
 
@@ -499,6 +499,19 @@ async function updatePush(enabled) {
   } catch (e) {}
 }
 
+/* ---------- sources ---------- */
+const SOURCES_HTML = `<details class="card" id="sources"><summary>Where this material comes from</summary>
+ <p class="small">Every concept and question was checked against these references (last checked December 15, 2026). The stories, memory hooks, and characters (Leo, Rosa, Max) are made up to help you remember; the facts behind them come from the sources below.</p>
+ <ul class="small">
+  <li><b>BACB BCBA Test Content Outline, 6th edition</b> (exams from 2025): the nine areas, the 175 scored questions, and how many questions each area gets. <a href="https://www.bacb.com/wp-content/uploads/2022/01/BCBA-6th-Edition-Test-Content-Outline-240903-a.pdf" target="_blank" rel="noopener">bacb.com</a></li>
+  <li><b>BACB Ethics Code for Behavior Analysts</b> (effective January 1, 2022): core principles and standards such as gifts (1.12), romantic relationships (1.14), informed consent (2.11), restrictive procedures (2.15), supervision volume (4.03), and testimonials (5.07, 5.08). <a href="https://www.bacb.com/wp-content/uploads/2022/01/Ethics-Code-for-Behavior-Analysts-240830-a.pdf" target="_blank" rel="noopener">bacb.com</a></li>
+  <li><b>BACB RBT Handbook</b>: RBT supervision rules (5% of hours, 2 contacts a month, 1 individual, 1 observation). <a href="https://www.bacb.com/rbt/" target="_blank" rel="noopener">bacb.com</a></li>
+  <li><b>BACB self-reporting requirements</b>: 30-day deadline for reporting charges, investigations, and similar events. <a href="https://www.bacb.com/ethics-information/reporting-to-ethics-department/self-reporting/" target="_blank" rel="noopener">bacb.com</a></li>
+  <li><b>Cooper, J. O., Heron, T. E., &amp; Heward, W. L. (2020). <i>Applied Behavior Analysis</i> (3rd ed.). Pearson.</b> The standard textbook for definitions of principles, measurement, designs, and procedures.</li>
+  <li><b>Key research named in the app:</b> Baer, Wolf &amp; Risley (1968), the seven dimensions; Wolf (1978), social validity; Stokes &amp; Baer (1977), generalization; Iwata et al. (1982/1994), functional analysis; Fisher et al. (1992), paired-stimulus preference assessment; DeLeon &amp; Iwata (1996), MSWO; Carr et al. (2013), PDC-HS; Hanley et al. (2014), IISCA.</li>
+ </ul>
+ <p class="small muted">This app is a study aid, not an official BACB product. If anything here disagrees with the current BACB documents, the BACB documents win.</p></details>`;
+
 /* ---------- profile ---------- */
 function renderMe() {
   const p = S.profile;
@@ -515,6 +528,7 @@ function renderMe() {
    <p><b>Areas that feel hard</b></p><div class="chips">${D.map(d => `<button class="chip" data-hard="${d.id}" aria-pressed="${(p.hard || []).includes(d.id)}">${d.short}</button>`).join('')}</div>
    <p style="margin-top:14px"><b>Learning style</b> <span class="small muted">(it keeps adjusting on its own)</span></p><div class="chips">${Object.keys(STYLES).map(k => `<button class="chip" data-st="${k}" aria-pressed="${topStyle() === k}">${STYLES[k]}</button>`).join('')}</div>
    <button class="pri" id="sv" style="margin-top:14px">Save</button></div>
+  ${SOURCES_HTML}
   <details class="card"><summary>Start over</summary><p class="small">Erase all progress and redo the setup.</p><button id="reset" style="border-color:var(--bad);color:var(--bad)">Erase and start over</button></details>`;
   $('cp').onclick = async () => { try { await navigator.clipboard.writeText(personalLink()); $('msg').textContent = 'Copied.'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('lnk')); getSelection().removeAllRanges(); getSelection().addRange(r); $('msg').textContent = 'Selected. Copy it from here.'; } };
   if ($('pushT')) $('pushT').onclick = async () => { if (p.pushOn) { p.pushOn = false; save(true); await updatePush(false); } else await enablePush(); renderMe(); };
