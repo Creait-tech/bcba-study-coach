@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e4572e">
+<meta name="robots" content="noindex">
+<title>BCBA study coach</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14161f);--ink:light-dark(#1b1f3b,#eef0f8);--soft:light-dark(#5a5f7a,#a9adc4);
+--card:light-dark(#f4f5fa,#1e2130);--line:light-dark(#e2e4ee,#2d3145);
+--tom:#e4572e;--tomd:light-dark(#c8441e,#ff7a52);--teal:light-dark(#0b8794,#3cc6d3);--tealbg:light-dark(#e3f5f6,#13363b);
+--good:light-dark(#11804a,#4fd18b);--bad:light-dark(#c2272d,#ff6b6b);--goodbg:light-dark(#e5f6ec,#173527);--badbg:light-dark(#fde8e8,#3d1c1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.12;margin:0 0 .4em;font-weight:700}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:clamp(22px,4.5vw,30px)}h3{font-size:19px}
+p{margin:.4em 0 .8em}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;font-weight:600;background:var(--card);border:1.5px solid var(--line)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.pri{background:var(--tom);color:#fff;border-color:var(--tom)}
+.pri:hover{background:var(--tomd)}
+.ghost{background:transparent}
+.wide{width:100%}
+input[type=text],input[type=date],select{font-size:16px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:8px 12px;width:100%}
+header.top{background:var(--tom);color:#fff;padding:14px 16px 0}
+header.top .in{max-width:860px;margin:0 auto}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;font-size:18px}
+.brand small{font-weight:400;opacity:.9;font-size:14px}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:10px}
+nav.tabs a{flex:none;color:#fff;text-decoration:none;padding:10px 11px 12px;font-size:15px;border-radius:12px 12px 0 0;font-weight:600;opacity:.85}
+nav.tabs a[aria-current=page]{background:var(--bg);color:var(--ink);opacity:1}
+main{max-width:860px;margin:0 auto;padding:20px 16px 90px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--card);border-radius:22px;padding:22px}
+.ring{width:132px;height:132px}
+.ring text{font:700 30px Lexend,sans-serif;fill:var(--ink)}
+.ring .sub{font:500 12px Lexend,sans-serif;fill:var(--soft)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--card);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat span{color:var(--soft);font-size:13.5px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 160px}
+.dom{display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer;background:none;border-radius:0;width:100%;text-align:left;border-left:0;border-right:0;border-top:0;font-weight:500}
+.letter{width:2.1em;height:2.1em;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.bar{height:9px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:9px}
+.muted{color:var(--soft)}
+.small{font-size:14px}
+.pill{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--tealbg);color:var(--teal);font-weight:600}
+.card{background:var(--card);border-radius:20px;padding:20px;margin:14px 0}
+.sec{border-radius:16px;padding:16px 16px 10px;margin:12px 0;background:var(--bg);border:1.5px solid var(--line)}
+.sec h3{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sec.hook{background:var(--tealbg);border-color:transparent}
+.sec.trap{border-color:var(--tom)}
+.clicked{font-size:13px;min-height:36px;padding:4px 12px;border-radius:99px;font-weight:500}
+.clicked[aria-pressed=true]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2em minmax(0,1fr);gap:10px;margin:8px 0}
+.steps li::before{content:counter(s);width:1.8em;height:1.8em;border-radius:50%;background:var(--tom);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.q{font-size:18.5px;font-weight:600;margin:4px 0 14px}
+.opt{display:block;width:100%;text-align:left;margin:9px 0;padding:13px 16px;font-weight:500;background:var(--bg)}
+.opt.right{background:var(--goodbg);border-color:var(--good)}
+.opt.wrong{background:var(--badbg);border-color:var(--bad)}
+.why{border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--tealbg)}
+.prog{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:4px 0 16px}
+.prog i{display:block;height:100%;background:var(--tom);transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;border-radius:99px;padding:8px 14px;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.choice{display:block;width:100%;text-align:left;margin:8px 0;padding:14px 16px;font-weight:500}
+.choice[aria-pressed=true]{border-color:var(--tom);background:color-mix(in srgb,var(--tom) 12%,var(--bg))}
+.choice b{display:block}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 14px 12px 18px;border-radius:16px;display:flex;gap:12px;align-items:center;box-shadow:0 8px 30px #0004;z-index:9;max-width:calc(100% - 24px)}
+.toast button{min-height:38px;padding:6px 14px}
+.hidden{display:none!important}
+.sty{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center;margin:6px 0;font-size:15px}
+.ai{white-space:pre-wrap}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+textarea{width:100%;min-height:90px;font:14px/1.4 monospace;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px}
+@media(max-width:560px){.hero{grid-template-columns:1fr;text-align:left}.ring{width:110px;height:110px}.stats{gap:8px}.stat b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.big{font-size:20px;min-height:64px;border-radius:18px;width:100%;margin:6px 0}
+.sync{font-size:12.5px;opacity:.9;font-weight:400}
+.nudge{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.nudge p{flex:1 1 220px;margin:0}
+.linkbox{font:14px/1.4 monospace;word-break:break-all;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+ <div class="brand"><span>BCBA study coach</span><small id="who"></small></div>
+ <nav class="tabs" id="tabs">
+  <a href="#today">Today</a><a href="#learn">Learn</a><a href="#practice">Practice</a><a href="#progress">Progress</a><a href="#me">Me</a>
+ </nav>
+</div></header>
+<main id="app"><p class="muted">Loading your study plan…</p></main>
+<div class="toast hidden" id="toast" role="status"><span id="toastMsg"></span><button class="pri" id="toastGo">Quiz me</button><button class="ghost" id="toastX" style="color:inherit;border-color:#fff5">Later</button></div>
+
+<script src="/config.js"></script>
+<script src="/content1.js"></script>
+<script src="/content2.js"></script>
+<script src="/content3.js"></script>
+<script>
+{
+/* ---------- data ---------- */
+const CFG = window.CONFIG || {};
+const D = window.DOMAINS, C = window.CONCEPTS;
+const CBY = {}; C.forEach(c => { CBY[c.id] = c; });
+const Q = []; C.forEach(c => c.qs.forEach((q, i) => Q.push({id: c.id + '#' + i, c: c.id, d: c.d, ...q})));
+const QBY = {}; Q.forEach(q => QBY[q.id] = q);
+const DBY = {}; D.forEach(d => DBY[d.id] = d);
+const STYLES = {story:'Stories', visual:'Visual', audio:'Listening', doing:'Practice-first'};
+const BOX_DAYS = [0, 1, 3, 7, 14, 30, 60];
+const DAY = 864e5, BITE = 5;
+const WINDOWS = {morning:'Morning (8–11)', lunch:'Midday (11:30–2)', evening:'Evening (5–9)', night:'Late night (9–11)'};
+
+/* ---------- identity: a private personal link, no password ---------- */
+const params = new URLSearchParams(location.search);
+let KEYID = params.get('k') || '';
+try { if (KEYID) localStorage.setItem('bcbaCoach.key', KEYID); else KEYID = localStorage.getItem('bcbaCoach.key') || ''; } catch (e) {}
+if (!KEYID) { const a = new Uint8Array(18); crypto.getRandomValues(a); KEYID = Array.from(a, b => b.toString(16).padStart(2, '0')).join(''); try { localStorage.setItem('bcbaCoach.key', KEYID); } catch (e) {} }
+const openQ = params.get('q');
+if (params.get('k') || openQ) history.replaceState(null, '', location.pathname + location.hash);
+const personalLink = () => location.origin + '/?k=' + KEYID;
+
+/* ---------- state: saved on the device and in the cloud ---------- */
+const KEY = 'bcbaCoach.v1';
+const blank = () => ({v:2, updated:0, profile:null, q:{}, c:{}, style:{story:1, visual:1, audio:1, doing:1}, log:{}, sessions:[], tests:[], streak:{last:'', n:0}, run:null});
+let S = blank();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) {}
+const cloudOn = !!(CFG.supabaseUrl && CFG.supabaseKey);
+let syncState = cloudOn ? 'syncing' : 'local', saveTimer = null;
+function rpc(fn, body) {
+  return fetch(CFG.supabaseUrl + '/rest/v1/rpc/' + fn, {method:'POST', headers:{'Content-Type':'application/json', apikey:CFG.supabaseKey}, body:JSON.stringify(body), keepalive:true})
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+}
+function setSync(s) { syncState = s; const el = $('who'); if (!el) return; el.textContent = (S.profile ? S.profile.name : '') + (s === 'saved' ? ' · saved' : s === 'offline' ? ' · offline' : ''); }
+function pushCloud() { if (!cloudOn) return; rpc('bcba_save_progress', {p_key:KEYID, p_state:S, p_updated:S.updated}).then(() => setSync('saved')).catch(() => setSync('offline')); }
+function save(now) {
+  S.updated = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  clearTimeout(saveTimer); saveTimer = setTimeout(pushCloud, now ? 0 : 1200);
+}
+async function pullCloud() {
+  if (!cloudOn) return false;
+  try {
+    const r = await rpc('bcba_get_progress', {p_key:KEYID});
+    const remote = r && r.state;
+    if (remote && remote.updated > (S.updated || 0)) { S = Object.assign(blank(), remote); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} setSync('saved'); return true; }
+    if (S.profile && (!remote || remote.updated < S.updated)) pushCloud(); else setSync('saved');
+  } catch (e) { setSync('offline'); }
+  return false;
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { clearTimeout(saveTimer); pushCloud(); } else pullCloud().then(ch => { if (ch && view !== 'session') route(); }); });
+
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const ymd = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const today = () => ymd(new Date());
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const $ = id => document.getElementById(id);
+const app = $('app');
+
+/* ---------- learning model ---------- */
+const qs = id => S.q[id] || (S.q[id] = {box:0, due:0, right:0, wrong:0, seen:0});
+function qMastery(id) { const s = S.q[id]; if (!s || !s.seen) return 0; return Math.min(1, s.box / 4); }
+function conceptMastery(cid) { const c = CBY[cid]; return c.qs.reduce((a, _, i) => a + qMastery(cid + '#' + i), 0) / c.qs.length; }
+function domainMastery(did) { const cs = C.filter(c => c.d === did); return cs.reduce((a, c) => a + conceptMastery(c.id), 0) / cs.length; }
+function domainAccuracy(did) { let r = 0, w = 0; Q.forEach(q => { if (q.d === did && S.q[q.id]) { r += S.q[q.id].right; w += S.q[q.id].wrong; } }); return r + w >= 5 ? r / (r + w) : null; }
+function readiness() { return D.reduce((a, d) => a + domainMastery(d.id) * d.pct, 0) / 100; }
+function dueList() { const now = Date.now(); return Q.filter(q => S.q[q.id] && S.q[q.id].seen && S.q[q.id].due <= now); }
+function newConcepts() { return C.filter(c => !(S.c[c.id] && S.c[c.id].seen)); }
+function domainPriority(did) {
+  const d = DBY[did]; const acc = domainAccuracy(did);
+  let p = d.pct * (1.6 - domainMastery(did));
+  if (acc !== null) p *= (1.5 - acc);
+  if (S.profile && S.profile.hard && S.profile.hard.includes(did)) p *= 1.5;
+  return p;
+}
+function styleOrder() { return Object.keys(STYLES).sort((a, b) => S.style[b] - S.style[a]); }
+function topStyle() { return styleOrder()[0]; }
+function bumpStyle(k, amt) { S.style[k] = Math.max(.2, Math.min(12, (S.style[k] || 1) + amt)); }
+
+function record(qid, correct, sure) {
+  const s = qs(qid); s.seen++;
+  if (correct) { s.right++; s.box = Math.min(6, s.box + (sure ? 1 : 0)); if (!sure && s.box === 0) s.box = 1; }
+  else { s.wrong++; s.box = 0; }
+  s.due = Date.now() + (correct ? BOX_DAYS[s.box] * DAY : 0);
+  const t = today(); S.log[t] = S.log[t] || {n:0, r:0}; S.log[t].n++; if (correct) S.log[t].r++;
+  if (S.streak.last !== t) { const ys = ymd(new Date(Date.now() - DAY)); S.streak.n = S.streak.last === ys ? S.streak.n + 1 : 1; S.streak.last = t; }
+  const cs = S.c[QBY[qid].c]; if (cs && cs.via) bumpStyle(cs.via, correct ? .25 : -.1);
+}
+function streakNow() { return S.streak.last === today() || S.streak.last === ymd(new Date(Date.now() - DAY)) ? S.streak.n : 0; }
+
+/* A bite: up to 5 steps. Due reviews first, then a new concept + its question, interleaved across areas. */
+function buildBite(n) {
+  n = n || BITE;
+  const due = shuffle(dueList()).sort((a, b) => S.q[a.id].box - S.q[b.id].box);
+  const items = [];
+  const reviews = due.slice(0, due.length >= n ? n : Math.max(0, n - 2));
+  reviews.forEach(q => items.push({type:'q', id:q.id}));
+  if (items.length < n) {
+    const pool = newConcepts(); const pr = {}; D.forEach(d => pr[d.id] = domainPriority(d.id));
+    while (items.length <= n - 2 && pool.length) {
+      let tot = pool.reduce((a, c) => a + pr[c.d], 0), r = Math.random() * tot, idx = 0;
+      for (; idx < pool.length; idx++) { r -= pr[pool[idx].d]; if (r <= 0) break; }
+      const c = pool.splice(Math.min(idx, pool.length - 1), 1)[0];
+      items.push({type:'c', id:c.id}, {type:'q', id:c.id + '#0'});
+    }
+  }
+  if (items.length < n) shuffle(Q.filter(q => S.q[q.id] && S.q[q.id].seen && !items.some(i => i.id === q.id))).sort((a, b) => S.q[a.id].box - S.q[b.id].box).slice(0, n - items.length).forEach(q => items.push({type:'q', id:q.id}));
+  /* interleave, keeping each new concept right before its question */
+  const blocks = []; items.forEach(it => { const lb = blocks[blocks.length - 1]; if (it.type === 'q' && lb && lb.length === 1 && lb[0].type === 'c' && it.id.startsWith(lb[0].id + '#')) lb.push(it); else blocks.push([it]); });
+  const dom = b => CBY[b[0].id.split('#')[0]].d;
+  let rest = shuffle(blocks), out = [], last = '';
+  while (rest.length) { let i = rest.findIndex(b => dom(b) !== last); if (i < 0) i = 0; const b = rest.splice(i, 1)[0]; out.push(...b); last = dom(b); }
+  return out;
+}
+function nextUpLabel() {
+  if (S.run && S.run.i < S.run.items.length) return {t:'Pick up where you left off', s:`${S.run.items.length - S.run.i} step${S.run.items.length - S.run.i === 1 ? '' : 's'} left in your last set`};
+  const due = dueList().length, fresh = newConcepts().length;
+  if (due) return {t:'Continue', s:`${Math.min(due, BITE)} quick review${Math.min(due, BITE) === 1 ? '' : 's'} · about 2 minutes`};
+  if (fresh) return {t:'Continue', s:'Learn something new · about 3 minutes'};
+  return {t:'Continue', s:'Practice your weakest cards · about 2 minutes'};
+}
+
+/* ---------- speech ---------- */
+function speak(text) { try { const u = new SpeechSynthesisUtterance(text); speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+function stopSpeak() { try { speechSynthesis.cancel(); } catch (e) {} }
+const canSpeak = () => 'speechSynthesis' in window;
+
+/* ---------- routing ---------- */
+let view = 'today';
+function route() {
+  stopSpeak();
+  const h = (location.hash || '').replace('#', '');
+  if (!S.profile) { renderIntake(); return; }
+  $('tabs').classList.remove('hidden');
+  view = ['today','learn','practice','progress','me','session'].includes(h) ? h : 'today';
+  if (view === 'session' && !S.run) view = 'today';
+  document.querySelectorAll('#tabs a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + view ? 'page' : 'false'));
+  ({today:renderToday, learn:renderLearn, practice:renderPractice, progress:renderProgress, me:renderMe, session:renderRun})[view]();
+  setSync(syncState);
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', route);
+const go = h => { if (location.hash === '#' + h) route(); else location.hash = h; };
+
+/* ---------- intake: three quick taps ---------- */
+let intake = {step:0, name:'', date:'', style:'', hard:[]};
+function renderIntake() {
+  $('tabs').classList.add('hidden');
+  const st = intake.step, steps = 3;
+  let h = `<div class="prog"><i style="width:${(st+1)/steps*100}%"></i></div>`;
+  if (st === 0) h += `<h1>Hi! Let's set you up.</h1><p>Three quick questions, then you're studying. You'll never see these again.</p>
+    <label for="nm"><b>What should I call you?</b></label><p><input type="text" id="nm" value="${esc(intake.name)}" autocomplete="given-name" placeholder="Your first name"></p>
+    <label for="dt"><b>When is your exam?</b> <span class="muted small">(skip if you don't know yet)</span></label><p><input type="date" id="dt" value="${esc(intake.date)}"></p>`;
+  if (st === 1) h += `<h2>When you learn something new, what helps it stick?</h2><p class="muted">Not sure? Pick "Not sure" and the app will figure it out as you go.</p>` +
+    [['story','A story or real-life example','"Oh, it\'s like that time when…"'],['visual','Seeing it laid out','Steps, highlighted key words'],['audio','Hearing it explained','Like someone talking it through'],['doing','Jumping into questions','Try first, then read why'],['mixed','Not sure','Start balanced and learn my style']]
+    .map(([k, t, s]) => `<button class="choice" data-style="${k}" aria-pressed="${intake.style === k}"><b>${t}</b><span class="muted small">${s}</span></button>`).join('');
+  if (st === 2) h += `<h2>Any areas that feel hard right now?</h2><p class="muted">Tap any that apply, or skip. These get extra practice.</p><div class="chips">` +
+    D.map(d => `<button class="chip" data-hard="${d.id}" aria-pressed="${intake.hard.includes(d.id)}">${d.short}</button>`).join('') + `</div>`;
+  h += `<div class="row" style="margin-top:22px">${st ? '<button id="back">Back</button>' : ''}<button class="pri" id="next">${st === steps - 1 ? 'Start studying' : 'Next'}</button></div>`;
+  app.innerHTML = h;
+  app.querySelectorAll('[data-style]').forEach(b => b.onclick = () => { intake.style = b.dataset.style; intake.step++; renderIntake(); });
+  app.querySelectorAll('[data-hard]').forEach(b => b.onclick = () => { const k = b.dataset.hard; intake.hard = intake.hard.includes(k) ? intake.hard.filter(x => x !== k) : [...intake.hard, k]; b.setAttribute('aria-pressed', intake.hard.includes(k)); });
+  if ($('back')) $('back').onclick = () => { intake.step--; renderIntake(); };
+  $('next').onclick = () => {
+    if (st === 0) { intake.name = ($('nm').value || '').trim() || 'friend'; intake.date = $('dt').value; }
+    if (st < steps - 1) { intake.step++; renderIntake(); return; }
+    S.profile = {name:intake.name, date:intake.date, hard:intake.hard, times:['morning','lunch','evening'], perDay:3, started:today(), chose:intake.style || 'mixed', popups:true};
+    if (STYLES[intake.style]) bumpStyle(intake.style, 3);
+    save(true); startRun(buildBite(), 'First set');
+  };
+}
+
+/* ---------- today: one big button ---------- */
+function daysLeft() { if (!S.profile.date) return null; const [y, m, d] = S.profile.date.split('-').map(Number); return Math.ceil((new Date(y, m-1, d) - new Date(new Date().toDateString())) / DAY); }
+function ringSVG(frac, big, sub) {
+  const r = 54, c = 2 * Math.PI * r;
+  return `<svg class="ring" viewBox="0 0 132 132" role="img" aria-label="${esc(sub)}: ${esc(big)}"><circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--line)" stroke-width="13"/><circle cx="66" cy="66" r="${r}" fill="none" stroke="var(--tom)" stroke-width="13" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - frac)}" transform="rotate(-90 66 66)"/><text x="66" y="70" text-anchor="middle">${esc(big)}</text><text class="sub" x="66" y="90" text-anchor="middle">${esc(sub)}</text></svg>`;
+}
+let installEvt = null;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; if (view === 'today') renderToday(); });
+const standalone = () => matchMedia('(display-mode: standalone)').matches;
+function renderToday() {
+  const p = S.profile, dl = daysLeft(), rd = readiness(), t = S.log[today()] || {n:0, r:0}, nx = nextUpLabel();
+  const hour = new Date().getHours(), hi = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const pushOk = 'serviceWorker' in navigator && 'PushManager' in window && CFG.vapidPublicKey && cloudOn;
+  let nudges = '';
+  if (installEvt && !standalone()) nudges += `<div class="card nudge"><p><b>Put this on your home screen.</b> One tap to study, like any other app.</p><button class="pri" id="inst">Add it</button></div>`;
+  else if (!standalone() && !p.installSeen && /Android/i.test(navigator.userAgent)) nudges += `<div class="card nudge"><p><b>Put this on your home screen:</b> tap the ⋮ menu in Chrome, then "Add to Home screen."</p><button id="instX">Got it</button></div>`;
+  if (pushOk && !p.pushOn && !p.pushAsked && (typeof Notification === 'undefined' || Notification.permission !== 'denied')) nudges += `<div class="card nudge"><p><b>Want pop quizzes on your phone?</b> About ${p.perDay || 3} a day, only at times you pick. Tap one and you're answering in a second.</p><button class="pri" id="pushOn">Turn on</button><button class="ghost" id="pushNo">Not now</button></div>`;
+  app.innerHTML = `
+  <section class="hero">
+   <div>
+    <h1>${hi}, ${esc(p.name)}.</h1>
+    <button class="pri big" id="start">${esc(nx.t)}</button>
+    <p class="muted small" style="margin-top:2px">${esc(nx.s)}</p>
+    ${dl !== null && dl > 0 ? `<p class="small">${dl} days until your exam.</p>` : ''}
+   </div>
+   ${ringSVG(rd, Math.round(rd * 100) + '%', 'exam ready')}
+  </section>
+  <div class="stats">
+   <div class="stat"><b>${streakNow()}</b><span>day streak</span></div>
+   <div class="stat"><b>${t.n}</b><span>answered today</span></div>
+   <div class="stat"><b>${t.n ? Math.round(t.r / t.n * 100) + '%' : '–'}</b><span>right today</span></div>
+  </div>
+  ${nudges}`;
+  $('start').onclick = () => { if (S.run && S.run.i < S.run.items.length) go('session'); else startRun(buildBite(), 'Quick set'); };
+  if ($('inst')) $('inst').onclick = async () => { try { installEvt.prompt(); await installEvt.userChoice; } catch (e) {} installEvt = null; renderToday(); };
+  if ($('instX')) $('instX').onclick = () => { p.installSeen = 1; save(); renderToday(); };
+  if ($('pushOn')) $('pushOn').onclick = () => enablePush().then(renderToday);
+  if ($('pushNo')) $('pushNo').onclick = () => { p.pushAsked = 1; save(); renderToday(); };
+}
+
+/* ---------- concept card ---------- */
+function sectionHTML(c, kind) {
+  const clicked = (S.c[c.id] && S.c[c.id].clicked) || [];
+  const btn = k => `<button class="clicked" data-click="${k}" aria-pressed="${clicked.includes(k)}">This clicked</button>`;
+  if (kind === 'story') return `<div class="sec"><h3>The story ${btn('story')}</h3><p>${esc(c.story)}</p></div>`;
+  if (kind === 'visual') { const parts = c.def.split(/(?<=\.)\s+(?=[A-Z(])/); return `<div class="sec"><h3>At a glance ${btn('visual')}</h3><ol class="steps">${parts.map(s => `<li><span>${esc(s)}</span></li>`).join('')}</ol></div>`; }
+  if (kind === 'def') return `<div class="sec"><h3>What it means</h3><p>${esc(c.def)}</p></div>`;
+  if (kind === 'hook') return `<div class="sec hook"><h3>Memory hook ${btn('hook')}</h3><p><b>${esc(c.hook)}</b></p></div>`;
+  if (kind === 'ex') return `<div class="sec"><h3>Real example</h3><p>${esc(c.ex)}</p></div>`;
+  if (kind === 'trap') return `<div class="sec trap"><h3>Exam trap</h3><p>${esc(c.trap)}</p></div>`;
+  return '';
+}
+function conceptHTML(c) {
+  const lead = topStyle();
+  const order = lead === 'story' ? ['story','def','hook','ex','trap'] : lead === 'visual' ? ['visual','hook','ex','story','trap'] : ['def','story','hook','ex','trap'];
+  return `<div class="card"><span class="pill">${esc(DBY[c.d].short)} · ${c.d}</span><h2 style="margin-top:10px">${esc(c.t)}</h2>
+   ${canSpeak() ? `<div class="row" style="margin:6px 0 4px"><button id="listen">${lead === 'audio' ? 'Listen to this (recommended for you)' : 'Listen'}</button></div>` : ''}
+   ${order.map(k => sectionHTML(c, k)).join('')}</div>`;
+}
+function bindConcept(c) {
+  app.querySelectorAll('[data-click]').forEach(b => b.onclick = () => {
+    const cs = S.c[c.id] || (S.c[c.id] = {}); cs.clicked = cs.clicked || [];
+    const k = b.dataset.click, on = !cs.clicked.includes(k);
+    cs.clicked = on ? [...cs.clicked, k] : cs.clicked.filter(x => x !== k);
+    bumpStyle({story:'story', visual:'visual', hook:'story'}[k], on ? .6 : -.6);
+    b.setAttribute('aria-pressed', on); save();
+  });
+  if ($('listen')) $('listen').onclick = () => { bumpStyle('audio', .4); save(); speak(`${c.t}. ${c.def} Here's a story. ${c.story} Memory hook: ${c.hook}`); };
+}
+
+/* ---------- session runner (saved, so it always resumes) ---------- */
+function startRun(items, title, opts) { if (!items.length) { go('today'); return; } S.run = {items, i:0, title, right:0, total:0, opts:opts || {}, start:Date.now(), redo:{}}; save(); go('session'); }
+function renderRun() {
+  const run = S.run;
+  if (!run) { go('today'); return; }
+  if (run.i >= run.items.length) return renderDone();
+  const it = run.items[run.i];
+  const head = `<div class="row" style="align-items:center"><h3 style="flex:1 1 auto;margin:0">${esc(run.title)}</h3><span class="muted small" style="flex:none">${run.i + 1} of ${run.items.length}</span></div><div class="prog"><i style="width:${run.i / run.items.length * 100}%"></i></div>`;
+  if (it.type === 'c') {
+    const c = CBY[it.id];
+    if (topStyle() === 'doing' && !it.flipped) { const nx = run.items[run.i + 1]; if (nx && nx.type === 'q' && nx.id.startsWith(c.id + '#')) { run.items[run.i] = nx; run.items[run.i + 1] = Object.assign({}, it, {flipped:true, after:true}); return renderRun(); } }
+    S.c[c.id] = Object.assign(S.c[c.id] || {}, {seen: Date.now(), via: topStyle()}); save();
+    app.innerHTML = head + `<p class="muted small">${it.after ? 'Here\'s the full picture behind that question.' : 'New idea. Read it, then one question.'}</p>` + conceptHTML(c) + `<button class="pri big" id="nextIt">${it.after ? 'Continue' : 'Got it, quiz me'}</button>`;
+    bindConcept(c);
+    $('nextIt').onclick = () => { stopSpeak(); run.i++; save(); renderRun(); window.scrollTo(0, 0); };
+    return;
+  }
+  const q = QBY[it.id];
+  if (!q) { run.i++; return renderRun(); }
+  if (!it.order) { it.order = shuffle([0, 1, 2, 3]); save(); }
+  app.innerHTML = head + `<div class="card"><span class="pill">${esc(DBY[q.d].short)} · ${esc(CBY[q.c].t)}</span><p class="q" style="margin-top:12px">${esc(q.q)}</p>
+   ${it.order.map(k => `<button class="opt" data-k="${k}">${esc(q.o[k])}</button>`).join('')}
+   <div id="after"></div></div>`;
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.k));
+}
+let answered = false;
+function answer(k) {
+  if (answered) return; answered = true;
+  const run = S.run, it = run.items[run.i], q = QBY[it.id], ok = k === 0, test = run.opts.test, c = CBY[q.c];
+  app.querySelectorAll('.opt').forEach(b => { const kk = +b.dataset.k; b.disabled = true; if (kk === 0) b.classList.add('right'); else if (kk === k) b.classList.add('wrong'); });
+  let h = `<div class="why"><b>${ok ? 'Correct!' : 'Not quite.'}</b> ${esc(q.w)}</div>`;
+  if (!ok && !test) h += `<div class="sec hook"><h3>Memory hook</h3><p><b>${esc(c.hook)}</b></p></div>`;
+  if (ok && !test) h += `<p class="small muted" style="margin-top:12px">How sure were you?</p><div class="row"><button class="pri" id="sure">I knew it</button><button id="guess">I guessed</button></div>`;
+  else h += `<button class="pri big" id="cont" style="margin-top:12px">Next</button>`;
+  $('after').innerHTML = h;
+  $('after').scrollIntoView({behavior:'smooth', block:'nearest'});
+  const next = sure => {
+    answered = false;
+    record(it.id, ok, sure); run.total++; if (ok) run.right++;
+    if (test) { run.opts.byD[q.d] = run.opts.byD[q.d] || {r:0, n:0}; run.opts.byD[q.d].n++; if (ok) run.opts.byD[q.d].r++; }
+    if (!ok && !test && !run.redo[it.id]) { run.redo[it.id] = 1; run.items.splice(Math.min(run.items.length, run.i + 3), 0, {type:'q', id:it.id}); }
+    run.i++; save(); renderRun(); window.scrollTo(0, 0);
+  };
+  if ($('sure')) { $('sure').onclick = () => next(true); $('guess').onclick = () => next(false); }
+  else $('cont').onclick = () => next(false);
+}
+function renderDone() {
+  const run = S.run, pct = run.total ? Math.round(run.right / run.total * 100) : 0;
+  if (!run.logged) {
+    run.logged = 1; S.sessions.push({d:today(), n:run.total, r:run.right, t:run.title}); if (S.sessions.length > 400) S.sessions.shift();
+    if (run.opts.test) { S.tests.push({d:today(), n:run.total, r:run.right, byD:run.opts.byD}); if (S.tests.length > 60) S.tests.shift(); }
+    save(true);
+  }
+  const todayN = (S.log[today()] || {n:0}).n;
+  let extra = '';
+  if (run.opts.test) extra = `<div class="card"><h3>By area</h3>${D.filter(d => run.opts.byD[d.id]).map(d => { const x = run.opts.byD[d.id]; return `<div class="sty"><span>${d.short}</span><div class="bar"><i style="width:${x.r / x.n * 100}%"></i></div><span>${x.r}/${x.n}</span></div>`; }).join('')}</div>`;
+  const msg = pct >= 80 ? 'Nailed it.' : pct >= 50 ? 'Nice work.' : 'That\'s how learning works.';
+  app.innerHTML = `<div class="hero"><div><h1>${msg}</h1><p>${run.right} of ${run.total} right. ${todayN} answered today${streakNow() > 1 ? `, and a ${streakNow()}-day streak` : ''}. Missed ones will come back soon so they stick.</p>
+   <button class="pri big" id="more">${run.opts.test ? 'Back to practice' : 'Another 5?'}</button><button class="ghost wide" id="home">Done for now</button></div>${ringSVG(pct / 100, pct + '%', 'this set')}</div>${extra}`;
+  const wasTest = run.opts.test;
+  $('more').onclick = () => { S.run = null; save(); wasTest ? go('practice') : startRun(buildBite(), 'Quick set'); };
+  $('home').onclick = () => { S.run = null; save(); go('today'); };
+}
+
+/* ---------- learn ---------- */
+let learnDomain = null, learnConcept = null;
+function renderLearn() {
+  if (learnConcept) {
+    const c = CBY[learnConcept];
+    S.c[c.id] = Object.assign(S.c[c.id] || {}, {seen: (S.c[c.id] && S.c[c.id].seen) || Date.now(), via: topStyle()}); save();
+    app.innerHTML = `<button class="ghost" id="bk">← ${esc(DBY[c.d].short)}</button>` + conceptHTML(c) + `<div class="row"><button class="pri" id="qz">Quiz me on this</button><button id="nx">Next concept</button></div>`;
+    bindConcept(c);
+    $('bk').onclick = () => { learnConcept = null; renderLearn(); };
+    $('qz').onclick = () => startRun(shuffle(c.qs.map((_, i) => ({type:'q', id:c.id + '#' + i}))), c.t);
+    $('nx').onclick = () => { const list = C.filter(x => x.d === c.d), i = list.indexOf(c); learnConcept = list[(i + 1) % list.length].id; renderLearn(); window.scrollTo(0, 0); };
+    return;
+  }
+  if (learnDomain) {
+    const d = DBY[learnDomain], cs = C.filter(c => c.d === d.id);
+    app.innerHTML = `<button class="ghost" id="bk">← All areas</button><h2 style="margin-top:10px">${d.id}. ${esc(d.name)}</h2><p class="muted">About ${d.items} of the 175 scored questions (${d.pct}% of the exam).</p>
+     <button class="pri" id="mix" style="margin-bottom:10px">Quiz me on this area</button>` +
+     cs.map(c => { const m = conceptMastery(c.id), seen = S.c[c.id] && S.c[c.id].seen; return `<button class="dom" data-c="${c.id}"><span class="letter" style="background:${m >= .75 ? 'var(--good)' : seen ? 'var(--teal)' : 'var(--line)'};color:${seen || m ? '#fff' : 'var(--soft)'}">${m >= .75 ? '✓' : seen ? '•' : ''}</span><span>${esc(c.t)}<div class="bar"><i style="width:${m * 100}%"></i></div></span><span class="muted small">${Math.round(m * 100)}%</span></button>`; }).join('');
+    $('bk').onclick = () => { learnDomain = null; renderLearn(); };
+    $('mix').onclick = () => startRun(shuffle(Q.filter(q => q.d === d.id)).slice(0, 10).map(q => ({type:'q', id:q.id})), d.short + ' quiz');
+    app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { learnConcept = b.dataset.c; renderLearn(); window.scrollTo(0, 0); });
+    return;
+  }
+  app.innerHTML = `<h2>All nine exam areas</h2><p class="muted">Browse anytime. The Today button already picks what to study for you.</p>` +
+    D.map(d => { const m = domainMastery(d.id); return `<button class="dom" data-d="${d.id}"><span class="letter">${d.id}</span><span>${esc(d.name)}<div class="bar"><i style="width:${m * 100}%"></i></div></span><span class="muted small">${d.pct}%</span></button>`; }).join('');
+  app.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { learnDomain = b.dataset.d; renderLearn(); });
+}
+
+/* ---------- practice ---------- */
+function weightedTest(n) {
+  const out = [];
+  D.forEach(d => { const k = Math.max(1, Math.round(n * d.pct / 100)); shuffle(Q.filter(q => q.d === d.id)).slice(0, k).forEach(q => out.push({type:'q', id:q.id})); });
+  return shuffle(out).slice(0, n);
+}
+function renderPractice() {
+  const last = S.tests[S.tests.length - 1];
+  app.innerHTML = `<h2>Practice</h2>
+  <div class="card"><h3>Practice test</h3><p class="small">Drawn from every area in the same proportions as the real exam, with results by area.</p>
+   <div class="row"><button class="pri" data-t="25">25 questions</button><button data-t="50">50</button><button data-t="100">100</button></div>
+   ${last ? `<p class="small muted">Last test: ${last.r}/${last.n} (${Math.round(last.r / last.n * 100)}%) on ${esc(last.d)}</p>` : ''}</div>
+  <div class="card"><h3>Review my mistakes</h3><p class="small">Questions you've missed and haven't mastered yet.</p><button id="miss">Start review</button></div>
+  <div class="card"><h3>Quiz one area</h3><div class="chips">${D.map(d => `<button class="chip" data-qd="${d.id}">${d.short}</button>`).join('')}</div></div>`;
+  app.querySelectorAll('[data-t]').forEach(b => b.onclick = () => startRun(weightedTest(+b.dataset.t), b.dataset.t + '-question practice test', {test:true, byD:{}}));
+  $('miss').onclick = () => startRun(shuffle(Q.filter(q => S.q[q.id] && S.q[q.id].wrong && S.q[q.id].box < 3)).slice(0, 15).map(q => ({type:'q', id:q.id})), 'Mistake review');
+  app.querySelectorAll('[data-qd]').forEach(b => b.onclick = () => startRun(shuffle(Q.filter(q => q.d === b.dataset.qd)).slice(0, 10).map(q => ({type:'q', id:q.id})), DBY[b.dataset.qd].short + ' quiz'));
+}
+
+/* ---------- progress ---------- */
+function renderProgress() {
+  const days = []; for (let i = 13; i >= 0; i--) { const d = new Date(Date.now() - i * DAY); const k = ymd(d); days.push({k, n:(S.log[k] || {n:0}).n, lab:d.toLocaleDateString(undefined, {weekday:'narrow'})}); }
+  const mx = Math.max(10, ...days.map(d => d.n));
+  const seen = C.filter(c => S.c[c.id] && S.c[c.id].seen).length;
+  const tot = Object.values(S.style).reduce((a, b) => a + b, 0);
+  app.innerHTML = `<h2>${Math.round(readiness() * 100)}% exam ready</h2><p class="muted">Weighted by how much each area counts on the exam. ${seen} of ${C.length} concepts studied.</p>
+   <div class="card"><h3>By area</h3>${D.map(d => { const m = domainMastery(d.id), a = domainAccuracy(d.id); return `<div class="sty"><span>${d.short}</span><div class="bar"><i style="width:${m * 100}%"></i></div><span class="small">${Math.round(m * 100)}%</span></div>${a !== null && a < .6 ? `<p class="small" style="margin:-2px 0 8px 7.6em;color:var(--bad)">${Math.round(a * 100)}% accuracy, getting extra practice</p>` : ''}`; }).join('')}</div>
+   <div class="card"><h3>Last 14 days</h3><div style="display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:120px">${days.map(d => `<div title="${d.k}: ${d.n}" style="background:${d.n ? 'var(--tom)' : 'var(--line)'};height:${Math.max(4, d.n / mx * 100)}%;border-radius:5px 5px 2px 2px"></div>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;text-align:center" class="small muted">${days.map(d => `<span>${d.lab}</span>`).join('')}</div></div>
+   <div class="card"><h3>How you learn best (so far)</h3><p class="small muted">Updates from what you mark "This clicked," what you listen to, and what you answer right afterward.</p>${Object.keys(STYLES).map(k => `<div class="sty"><span>${STYLES[k]}</span><div class="bar"><i style="width:${S.style[k] / tot * 100}%;background:var(--tom)"></i></div><span class="small">${Math.round(S.style[k] / tot * 100)}%</span></div>`).join('')}<p class="small">New ideas are currently shown <b>${({story:'story first', visual:'as step-by-step visuals first', audio:'with a Listen button up top', doing:'question first, then the explanation'})[topStyle()]}</b>.</p></div>`;
+}
+
+/* ---------- notifications ---------- */
+function b64ToBytes(s) { const p = '='.repeat((4 - s.length % 4) % 4); const b = atob((s + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(b, c => c.charCodeAt(0)); }
+async function enablePush() {
+  const p = S.profile; p.pushAsked = 1;
+  try {
+    const perm = await Notification.requestPermission();
+    if (perm !== 'granted') { save(); return false; }
+    const reg = await navigator.serviceWorker.ready;
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:b64ToBytes(CFG.vapidPublicKey)});
+    await rpc('bcba_save_push', {p_key:KEYID, p_sub:sub.toJSON(), p_windows:p.times || ['morning','lunch','evening'], p_tz:Intl.DateTimeFormat().resolvedOptions().timeZone, p_per_day:p.perDay || 3, p_enabled:true});
+    p.pushOn = true; save(true); return true;
+  } catch (e) { save(); return false; }
+}
+async function updatePush(enabled) {
+  const p = S.profile;
+  try {
+    const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription();
+    if (!sub) return;
+    await rpc('bcba_save_push', {p_key:KEYID, p_sub:sub.toJSON(), p_windows:p.times, p_tz:Intl.DateTimeFormat().resolvedOptions().timeZone, p_per_day:p.perDay || 3, p_enabled:enabled});
+  } catch (e) {}
+}
+
+/* ---------- profile ---------- */
+function renderMe() {
+  const p = S.profile;
+  const pushOk = 'serviceWorker' in navigator && 'PushManager' in window && CFG.vapidPublicKey && cloudOn;
+  app.innerHTML = `<h2>Profile</h2>
+  <div class="card"><h3>Your personal link</h3><p class="small">Open this on any phone or computer and your progress is there. Keep it private, like a key.</p><div class="linkbox" id="lnk">${esc(personalLink())}</div><button id="cp">Copy link</button> <span id="msg" class="small muted"></span>
+   <p class="small muted" style="margin-top:10px">${cloudOn ? 'Your progress saves to the cloud automatically.' : 'Cloud saving is not set up yet, so progress stays on this device.'}</p></div>
+  <div class="card"><h3>Pop quizzes</h3>
+   ${pushOk ? `<div class="chips" style="margin-bottom:10px"><button class="chip" id="pushT" aria-pressed="${!!p.pushOn}">${p.pushOn ? 'Phone notifications on' : 'Turn on phone notifications'}</button></div>` : ''}
+   <p class="small"><b>When?</b></p><div class="chips">${Object.keys(WINDOWS).map(k => `<button class="chip" data-time="${k}" aria-pressed="${(p.times || []).includes(k)}">${WINDOWS[k]}</button>`).join('')}</div>
+   <p class="small" style="margin-top:12px"><b>How many a day?</b></p><div class="chips">${[1,2,3,4,6].map(n => `<button class="chip" data-per="${n}" aria-pressed="${(p.perDay || 3) === n}">${n}</button>`).join('')}</div></div>
+  <div class="card"><label for="nm"><b>Name</b></label><p><input type="text" id="nm" value="${esc(p.name)}"></p>
+   <label for="dt"><b>Exam date</b></label><p><input type="date" id="dt" value="${esc(p.date || '')}"></p>
+   <p><b>Areas that feel hard</b></p><div class="chips">${D.map(d => `<button class="chip" data-hard="${d.id}" aria-pressed="${(p.hard || []).includes(d.id)}">${d.short}</button>`).join('')}</div>
+   <p style="margin-top:14px"><b>Learning style</b> <span class="small muted">(it keeps adjusting on its own)</span></p><div class="chips">${Object.keys(STYLES).map(k => `<button class="chip" data-st="${k}" aria-pressed="${topStyle() === k}">${STYLES[k]}</button>`).join('')}</div>
+   <button class="pri" id="sv" style="margin-top:14px">Save</button></div>
+  <details class="card"><summary>Start over</summary><p class="small">Erase all progress and redo the setup.</p><button id="reset" style="border-color:var(--bad);color:var(--bad)">Erase and start over</button></details>`;
+  $('cp').onclick = async () => { try { await navigator.clipboard.writeText(personalLink()); $('msg').textContent = 'Copied.'; } catch (e) { const r = document.createRange(); r.selectNodeContents($('lnk')); getSelection().removeAllRanges(); getSelection().addRange(r); $('msg').textContent = 'Selected. Copy it from here.'; } };
+  if ($('pushT')) $('pushT').onclick = async () => { if (p.pushOn) { p.pushOn = false; save(true); await updatePush(false); } else await enablePush(); renderMe(); };
+  app.querySelectorAll('[data-time]').forEach(b => b.onclick = () => { const k = b.dataset.time; p.times = (p.times || []).includes(k) ? p.times.filter(x => x !== k) : [...(p.times || []), k]; if (!p.times.length) p.times = [k]; save(); if (p.pushOn) updatePush(true); renderMe(); });
+  app.querySelectorAll('[data-per]').forEach(b => b.onclick = () => { p.perDay = +b.dataset.per; save(); if (p.pushOn) updatePush(true); renderMe(); });
+  app.querySelectorAll('[data-hard]').forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'));
+  app.querySelectorAll('[data-st]').forEach(b => b.onclick = () => { bumpStyle(b.dataset.st, 3); save(); renderMe(); });
+  $('sv').onclick = () => { p.name = $('nm').value.trim() || p.name; p.date = $('dt').value; p.hard = [...app.querySelectorAll('[data-hard][aria-pressed=true]')].map(b => b.dataset.hard); save(true); setSync(syncState); $('sv').textContent = 'Saved'; setTimeout(() => { if ($('sv')) $('sv').textContent = 'Save'; }, 1500); };
+  $('reset').onclick = () => { if ($('reset').dataset.sure) { const keep = S; S = blank(); S.updated = Date.now(); save(true); intake = {step:0, name:keep.profile.name, date:'', style:'', hard:[]}; route(); } else { $('reset').dataset.sure = 1; $('reset').textContent = 'Tap again to confirm'; } };
+}
+
+/* ---------- in-app pop quiz while open (for computers or when notifications are off) ---------- */
+let popT = null;
+function schedulePop() {
+  clearTimeout(popT); if (!S.profile || S.profile.popups === false || S.profile.pushOn) return;
+  popT = setTimeout(() => {
+    if (view !== 'session' && document.visibilityState === 'visible') { $('toastMsg').textContent = 'Pop quiz! Got 20 seconds?'; $('toast').classList.remove('hidden'); }
+    schedulePop();
+  }, (20 + Math.random() * 20) * 6e4);
+}
+function popQuiz(qid) {
+  let q = qid && QBY[qid];
+  if (!q) { const due = dueList(); q = due.length ? shuffle(due)[0] : shuffle(Q.filter(x => S.q[x.id] && S.q[x.id].seen))[0]; }
+  if (!q) { startRun(buildBite(), 'Quick set'); return; }
+  startRun([{type:'q', id:q.id}], 'Pop quiz');
+}
+$('toastGo').onclick = () => { $('toast').classList.add('hidden'); popQuiz(); };
+$('toastX').onclick = () => $('toast').classList.add('hidden');
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js').catch(() => {}); navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.open) { const u = new URL(e.data.open, location.origin); const q = u.searchParams.get('q'); if (q && S.profile) popQuiz(q); } }); }
+
+/* ---------- start: show local copy at once, then sync ---------- */
+function boot() { if (S.profile) setSync(syncState); if (openQ && S.profile) popQuiz(openQ); else route(); schedulePop(); }
+if (cloudOn && !S.profile) { app.innerHTML = '<p class="muted">Loading your progress…</p>'; pullCloud().then(boot); }
+else { boot(); pullCloud().then(ch => { if (ch && view !== 'session') route(); }); }
+}
+</script>
+</body>
+</html>
